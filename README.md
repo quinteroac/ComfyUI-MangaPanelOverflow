@@ -1,0 +1,45 @@
+# ComfyUI Manga Panel Overflow
+
+Extrae una ilustración por viñeta y conserva los personajes que sobresalen del marco. El [workflow de ejemplo](example_workflows/Manga%20-%20Paneles%20a%20ilustraciones.json) limpia el texto con MOSS, reconstruye el fondo con Ideogram 4.6 y el LoRA FUSION, y colorea cada imagen con Ideogram 4.6 sin el LoRA.
+
+| [Mensajera · 2 viñetas](examples/manga_correo.png) | [Relojera · 3 viñetas](examples/manga_reloj.png) |
+| --- | --- |
+| ![La cabeza y la bufanda cruzan el marco](examples/manga_correo.png) | ![Tres viñetas de un taller de relojería](examples/manga_reloj.png) |
+
+![Cinco ilustraciones generadas por etapas](examples/Resultados.jpg)
+
+## Instalación
+
+Desde la carpeta de ComfyUI, con su entorno de Python activo, ejecuta
+
+```bash
+git clone https://github.com/quinteroac/ComfyUI-MangaPanelOverflow.git custom_nodes/ComfyUI-MangaPanelOverflow
+python -m pip install -r custom_nodes/ComfyUI-MangaPanelOverflow/requirements.txt
+```
+
+Para detectar marcos, coloca un modelo YOLO de Manga109 con la clase `frame` en `ComfyUI/models/yolo/manga_panel.pt`. Usa un checkpoint de confianza. El detector se ejecuta en CPU. Si ya tienes polígonos de otro detector, puedes conectarlos directamente a `MangaPanelOverflow`.
+
+## Workflow completo
+
+Usa una versión de ComfyUI con soporte para Ideogram 4.6, `Ideogram4Scheduler` y `ReferenceMultiLatent`. Instala también [MOSS Toolkit](https://github.com/sorryhyun/ComfyUI-MOSS-Toolkit), [Spectrum KSampler](https://github.com/sorryhyun/ComfyUI-Spectrum-KSampler) y [WeVisOne-VL de paralaif](https://huggingface.co/paralaif/ComfyUI-WeVisOne-VL).
+
+Los pesos se instalan por separado. Estos son los archivos seleccionados en el ejemplo, relativos a `ComfyUI/models/`.
+
+| Carpeta | Archivos |
+| --- | --- |
+| `diffusion_models/` | `moss/moss_image_base_int8_convrot.safetensors`, `ideogram_4.6_int8_convrot.safetensors` |
+| `text_encoders/` | `moss/qwen3.5_9b_int8_convrot.safetensors`, `wevisone_vl_4b_int8_convrot.safetensors`, `qwen3vl_8b_int8_convrot.safetensors` |
+| `vae/` | `flux2-vae.safetensors` |
+| `loras/` | `moss/i2i/moss_i2i_sanitize_v3.safetensors`, `ideogram46/IG46_FUSION_v0.1.safetensors` |
+
+1. Reinicia ComfyUI e importa el JSON de `example_workflows/`.
+2. En el primer nodo carga una página de `examples/` o una página propia. Si tus pesos tienen otros nombres, selecciónalos en sus cargadores.
+3. Ejecuta el workflow. Revisa la página limpia, los recortes y la reconstrucción en blanco y negro. Los PNG finales se guardan en `output/Manga/`.
+
+## Cómo se reparten las siluetas
+
+`MangaFrameDetector` devuelve una lista de polígonos. `MangaPanelOverflow` recibe una página, esos polígonos y un lote de máscaras individuales de la misma resolución. Asigna cada silueta a la viñeta con mayor superficie de intersección y amplía el recorte para incluirla. En las viñetas vecinas refleja textura de la misma fila para orientar la reconstrucción. Devuelve una lista de imágenes en orden de arriba abajo y de derecha a izquierda por fila.
+
+Si falta un marco, reduce `confidence`. Si falta una bufanda u otro objeto, descríbelo en la consulta de WeVisOne y mantén activo `individual_masks`. El ajuste `padding` añade margen para reconstruir. Los fondos ocultos pueden mostrar patrones repetidos y las máscaras que unen varios personajes pueden asignarse a una viñeta equivocada.
+
+Las páginas de prueba se crearon con GPT Image. Las cinco ilustraciones se generaron por etapas durante el desarrollo del workflow.
