@@ -1,10 +1,12 @@
 # ComfyUI Manga Panel Overflow
 
-Extrae una ilustración por viñeta y conserva los personajes que sobresalen del marco. El [workflow de ejemplo](example_workflows/Manga%20-%20Paneles%20a%20ilustraciones.json) limpia el texto con MOSS, reconstruye el fondo con Ideogram 4.6 y el LoRA FUSION, y colorea cada imagen con Anima Base 1.0 y [Manga Doujinshi Colorizer ANIMA Edit v1](https://civitai.com/models/2685547/manga-doujinshi-colorizer-anima-edit).
+Extrae una ilustración por viñeta y conserva los personajes que sobresalen del marco. El [workflow de ejemplo](example_workflows/Manga%20-%20Paneles%20a%20ilustraciones.json) limpia el texto con MOSS, amplía cada viñeta con Real-ESRGAN Anime, reconstruye el fondo con Ideogram 4.6 y el LoRA FUSION, y colorea cada imagen con Anima Base 1.0 y [Manga Doujinshi Colorizer ANIMA Edit v1](https://civitai.com/models/2685547/manga-doujinshi-colorizer-anima-edit).
 
 | [Mensajera · 2 viñetas](examples/manga_correo.png) | [Relojera · 3 viñetas](examples/manga_reloj.png) |
 | --- | --- |
 | ![La cabeza y la bufanda cruzan el marco](examples/manga_correo.png) | ![Tres viñetas de un taller de relojería](examples/manga_reloj.png) |
+
+Resultados de referencia con Anima Edit antes de añadir la ampliación.
 
 ![Cinco ilustraciones coloreadas con Anima Edit](examples/Resultados.jpg)
 
@@ -27,6 +29,7 @@ Los pesos se instalan por separado. Estos son los archivos seleccionados en el e
 
 | Carpeta | Archivos |
 | --- | --- |
+| `upscale_models/` | `realesrganX4plusAnime_v1.pt` |
 | `diffusion_models/` | `moss/moss_image_base_int8_convrot.safetensors`, `ideogram_4.6_int8_convrot.safetensors`, `anima/anima-base-v1.0.safetensors` |
 | `text_encoders/` | `moss/qwen3.5_9b_int8_convrot.safetensors`, `wevisone_vl_4b_int8_convrot.safetensors`, `qwen3vl_8b_int8_convrot.safetensors`, `qwen_3_06b_base.safetensors` |
 | `vae/` | `flux2-vae.safetensors`, `qwen_image_vae.safetensors` |
@@ -35,6 +38,14 @@ Los pesos se instalan por separado. Estos son los archivos seleccionados en el e
 1. Reinicia ComfyUI e importa el JSON de `example_workflows/`.
 2. En el primer nodo carga una página de `examples/` o una página propia. Si tus pesos tienen otros nombres, selecciónalos en sus cargadores.
 3. Ejecuta el workflow. Revisa la página limpia, los recortes y la reconstrucción en blanco y negro. Los PNG finales se guardan en `output/Manga/`.
+
+## Ampliación antes de Ideogram
+
+Real-ESRGAN Anime amplía cada recorte 4×. El nodo «Resolución de entrada · Ideogram» lo ajusta a 1,5 MP con lados múltiplos de 32. Puedes bajar a 1 MP para reducir el coste de reconstrucción. Para conservar más trama de impresión, omite «Ampliar cada viñeta antes de reconstruir» con Ctrl+B.
+
+El mismo detalle antes de la reconstrucción, con Lanczos a la izquierda y con Real-ESRGAN seguido de Lanczos a la derecha. Ambos recortes se muestran a la misma escala.
+
+![Comparación del trazo en el cabello y la bufanda](examples/Upscale.png)
 
 ## Color con Anima Edit
 

@@ -1,8 +1,8 @@
 {
   "id": "c28102dd-70be-40ee-b3a7-e16e0939a9c2",
-  "revision": 1,
-  "last_node_id": 75,
-  "last_link_id": 67,
+  "revision": 2,
+  "last_node_id": 77,
+  "last_link_id": 69,
   "nodes": [
     {
       "id": 23,
@@ -783,7 +783,7 @@
       "type": "ImageScaleToTotalPixels",
       "pos": [
         2850,
-        0
+        355
       ],
       "size": [
         380,
@@ -796,7 +796,7 @@
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 21
+          "link": 69
         }
       ],
       "outputs": [
@@ -815,17 +815,17 @@
       },
       "widgets_values": [
         "lanczos",
-        1,
+        1.5,
         32
       ],
-      "title": "Resolución de cada ilustración"
+      "title": "Resolución de entrada · Ideogram"
     },
     {
       "id": 46,
       "type": "GetImageSize",
       "pos": [
         2850,
-        260
+        620
       ],
       "size": [
         380,
@@ -875,7 +875,7 @@
       "type": "Ideogram4Scheduler",
       "pos": [
         2850,
-        500
+        850
       ],
       "size": [
         380,
@@ -1777,6 +1777,81 @@
       "widgets_values": [
         "Elige una página en 01 y ejecuta. Pruebas disponibles: manga_correo.png y manga_reloj.png.\nLas viñetas se procesan por filas, de derecha a izquierda. Revisa la página limpia y los recortes antes de evaluar el color. Si falta una viñeta, baja confidence en YOLO. Si falta un accesorio, descríbelo en la consulta de WeVisOne. padding añade espacio para reconstruir.\nLas imágenes finales se guardan en output/Manga.\nColor con Anima Edit. Deja ambos prompts vacíos para color automático o escribe indicaciones breves."
       ]
+    },
+    {
+      "id": 76,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        2850,
+        0
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            68
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "realesrganX4plusAnime_v1.pt"
+      ],
+      "title": "Real-ESRGAN · Anime 4×"
+    },
+    {
+      "id": 77,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        2850,
+        175
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 68
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            69
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "Ampliar cada viñeta antes de reconstruir"
     }
   ],
   "links": [
@@ -1944,8 +2019,8 @@
       21,
       36,
       0,
-      45,
-      0,
+      77,
+      1,
       "IMAGE"
     ],
     [
@@ -2203,6 +2278,22 @@
       66,
       0,
       "IMAGE"
+    ],
+    [
+      68,
+      76,
+      0,
+      77,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      69,
+      77,
+      0,
+      45,
+      0,
+      "IMAGE"
     ]
   ],
   "groups": [
@@ -2234,7 +2325,7 @@
     },
     {
       "id": 3,
-      "title": "Ideogram 4.6 · Modelos y tamaño",
+      "title": "Ampliación e Ideogram 4.6",
       "bounding": [
         2370,
         -90,
