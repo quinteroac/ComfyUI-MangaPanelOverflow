@@ -1,14 +1,12 @@
 # ComfyUI Manga Panel Overflow
 
-Extrae una ilustración por viñeta y conserva los personajes que sobresalen del marco. El [workflow de ejemplo](example_workflows/Manga%20-%20Paneles%20a%20ilustraciones.json) limpia el texto con MOSS, amplía cada viñeta con Real-ESRGAN Anime, reconstruye el fondo con Ideogram 4.6 y el LoRA FUSION, y colorea cada imagen con Anima Base 1.0 y [Manga Doujinshi Colorizer ANIMA Edit v1](https://civitai.com/models/2685547/manga-doujinshi-colorizer-anima-edit).
+Extrae una ilustración por viñeta y conserva los personajes que sobresalen del marco. El [workflow de ejemplo](example_workflows/Manga%20-%20Paneles%20a%20ilustraciones.json) limpia el texto con MOSS, amplía cada viñeta con Real-ESRGAN Anime, reconstruye el fondo con Ideogram 4.6 y el LoRA FUSION, y colorea cada viñeta con Ideogram 4.6 sin FUSION.
 
 | [Mensajera · 2 viñetas](examples/manga_correo.png) | [Relojera · 3 viñetas](examples/manga_reloj.png) |
 | --- | --- |
 | ![La cabeza y la bufanda cruzan el marco](examples/manga_correo.png) | ![Tres viñetas de un taller de relojería](examples/manga_reloj.png) |
 
-Resultados de referencia con Anima Edit antes de añadir la ampliación.
-
-![Cinco ilustraciones coloreadas con Anima Edit](examples/Resultados.jpg)
+![Cinco viñetas coloreadas con Ideogram 4.6](examples/Resultados.jpg)
 
 ## Instalación
 
@@ -23,17 +21,17 @@ Para detectar marcos, coloca un modelo YOLO de Manga109 con la clase `frame` en 
 
 ## Workflow completo
 
-Usa una versión de ComfyUI con soporte para Ideogram 4.6, `Ideogram4Scheduler` y `ReferenceMultiLatent`. Instala también [MOSS Toolkit](https://github.com/sorryhyun/ComfyUI-MOSS-Toolkit), [Spectrum KSampler](https://github.com/sorryhyun/ComfyUI-Spectrum-KSampler), [WeVisOne-VL de paralaif](https://huggingface.co/paralaif/ComfyUI-WeVisOne-VL), [Cosmos Reference](https://github.com/Mirumo0u0/ComfyUI-Cosmos-Reference) y [ComfyUI Essentials](https://github.com/cubiq/ComfyUI_essentials).
+Usa una versión de ComfyUI con soporte para Ideogram 4.6, `Ideogram4Scheduler` y `ReferenceMultiLatent`. Instala también [MOSS Toolkit](https://github.com/sorryhyun/ComfyUI-MOSS-Toolkit), [Spectrum KSampler](https://github.com/sorryhyun/ComfyUI-Spectrum-KSampler) y [WeVisOne-VL de paralaif](https://huggingface.co/paralaif/ComfyUI-WeVisOne-VL).
 
 Los pesos se instalan por separado. Estos son los archivos seleccionados en el ejemplo, relativos a `ComfyUI/models/`.
 
 | Carpeta | Archivos |
 | --- | --- |
 | `upscale_models/` | `realesrganX4plusAnime_v1.pt` |
-| `diffusion_models/` | `moss/moss_image_base_int8_convrot.safetensors`, `ideogram_4.6_int8_convrot.safetensors`, `anima/anima-base-v1.0.safetensors` |
-| `text_encoders/` | `moss/qwen3.5_9b_int8_convrot.safetensors`, `wevisone_vl_4b_int8_convrot.safetensors`, `qwen3vl_8b_int8_convrot.safetensors`, `qwen_3_06b_base.safetensors` |
-| `vae/` | `flux2-vae.safetensors`, `qwen_image_vae.safetensors` |
-| `loras/` | `moss/i2i/moss_i2i_sanitize_v3.safetensors`, `ideogram46/IG46_FUSION_v0.1.safetensors`, `colorMangaAnima.safetensors` |
+| `diffusion_models/` | `moss/moss_image_base_int8_convrot.safetensors`, `ideogram_4.6_int8_convrot.safetensors` |
+| `text_encoders/` | `moss/qwen3.5_9b_int8_convrot.safetensors`, `wevisone_vl_4b_int8_convrot.safetensors`, `qwen3vl_8b_int8_convrot.safetensors` |
+| `vae/` | `flux2-vae.safetensors` |
+| `loras/` | `moss/i2i/moss_i2i_sanitize_v3.safetensors`, `ideogram46/IG46_FUSION_v0.1.safetensors` |
 
 1. Reinicia ComfyUI e importa el JSON de `example_workflows/`.
 2. En el primer nodo carga una página de `examples/` o una página propia. Si tus pesos tienen otros nombres, selecciónalos en sus cargadores.
@@ -47,9 +45,9 @@ El mismo detalle antes de la reconstrucción, con Lanczos a la izquierda y con R
 
 ![Comparación del trazo en el cabello y la bufanda](examples/Upscale.png)
 
-## Color con Anima Edit
+## Color con Ideogram 4.6
 
-Cada viñeta reconstruida se ajusta a 1536 píxeles en el lado largo y a múltiplos de 16. El VAE de Qwen Image codifica la referencia para Cosmos. El LoRA usa fuerza 1, 20 pasos y CFG 5. Deja ambos prompts vacíos para colorear automáticamente o añade una indicación breve al positivo para orientar la paleta.
+La etapa 05 usa la viñeta reconstruida como referencia a la misma resolución. Comparte el modelo base, el codificador de texto y el VAE con la etapa 04. FUSION se aplica solo en la reconstrucción. Para orientar la paleta de todas las viñetas, edita el texto de «05 · Color sin marcos». El color se genera por separado en cada imagen.
 
 ## Cómo se reparten las siluetas
 
