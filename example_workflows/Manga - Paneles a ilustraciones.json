@@ -1,8 +1,8 @@
 {
   "id": "c28102dd-70be-40ee-b3a7-e16e0939a9c2",
-  "revision": 0,
-  "last_node_id": 70,
-  "last_link_id": 52,
+  "revision": 1,
+  "last_node_id": 75,
+  "last_link_id": 67,
   "nodes": [
     {
       "id": 23,
@@ -626,8 +626,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            20,
-            42
+            20
           ],
           "slot_index": 0
         }
@@ -660,8 +659,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            25,
-            38
+            25
           ],
           "slot_index": 0
         }
@@ -696,9 +694,7 @@
           "type": "VAE",
           "links": [
             27,
-            37,
-            40,
-            50
+            37
           ],
           "slot_index": 0
         }
@@ -770,8 +766,7 @@
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
-            33,
-            46
+            33
           ],
           "slot_index": 0
         }
@@ -912,8 +907,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            34,
-            47
+            34
           ],
           "slot_index": 0
         }
@@ -1218,306 +1212,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            41,
-            51
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "VAEDecode"
-      },
-      "widgets_values": []
-    },
-    {
-      "id": 60,
-      "type": "CLIPTextEncode",
-      "pos": [
-        4700,
-        0
-      ],
-      "size": [
-        380,
-        280
-      ],
-      "flags": {},
-      "order": 27,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 38
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            39
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        "Colorize this exact manga illustration with rich natural colors, luminous atmospheric light, subtle cel shading and crisp original black ink contours. Preserve the exact composition, identities, expressions, clothing, objects and poses. Fill the canvas edge to edge with continuous scenery. Remove any remaining white margins, black frame lines, text, sound effects and speech bubbles. Single full-bleed illustration."
-      ],
-      "title": "05 · Color sin marcos"
-    },
-    {
-      "id": 61,
-      "type": "ReferenceMultiLatent",
-      "pos": [
-        4700,
-        390
-      ],
-      "size": [
-        380,
-        200
-      ],
-      "flags": {},
-      "order": 28,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "positive",
-          "type": "CONDITIONING",
-          "link": 39
-        },
-        {
-          "name": "negative",
-          "type": "CONDITIONING",
-          "link": null,
-          "shape": 7
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 40,
-          "shape": 7
-        },
-        {
-          "name": "images.image0",
-          "type": "IMAGE",
-          "shape": 7,
-          "link": 41
-        },
-        {
-          "name": "images.image1",
-          "type": "IMAGE",
-          "shape": 7,
-          "link": null
-        },
-        {
-          "name": "images",
-          "type": "COMFY_AUTOGROW_V3",
-          "link": null,
-          "shape": 7
-        }
-      ],
-      "outputs": [
-        {
-          "name": "positive",
-          "type": "CONDITIONING",
-          "links": [
-            43
-          ],
-          "slot_index": 0
-        },
-        {
-          "name": "negative",
-          "type": "CONDITIONING",
-          "links": [],
-          "slot_index": 1
-        },
-        {
-          "name": "empty_latent",
-          "type": "LATENT",
-          "links": [
-            48
-          ],
-          "slot_index": 2
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "ReferenceMultiLatent"
-      },
-      "widgets_values": [
-        "keep resolution"
-      ]
-    },
-    {
-      "id": 62,
-      "type": "BasicGuider",
-      "pos": [
-        5150,
-        0
-      ],
-      "size": [
-        380,
-        110
-      ],
-      "flags": {},
-      "order": 29,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 42
-        },
-        {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "link": 43
-        }
-      ],
-      "outputs": [
-        {
-          "name": "GUIDER",
-          "type": "GUIDER",
-          "links": [
-            45
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "BasicGuider"
-      },
-      "widgets_values": []
-    },
-    {
-      "id": 63,
-      "type": "RandomNoise",
-      "pos": [
-        5150,
-        210
-      ],
-      "size": [
-        380,
-        110
-      ],
-      "flags": {},
-      "order": 30,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "NOISE",
-          "type": "NOISE",
-          "links": [
-            44
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "RandomNoise"
-      },
-      "widgets_values": [
-        261273,
-        "fixed"
-      ]
-    },
-    {
-      "id": 64,
-      "type": "SamplerCustomAdvanced",
-      "pos": [
-        5150,
-        430
-      ],
-      "size": [
-        380,
-        210
-      ],
-      "flags": {},
-      "order": 31,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "noise",
-          "type": "NOISE",
-          "link": 44
-        },
-        {
-          "name": "guider",
-          "type": "GUIDER",
-          "link": 45
-        },
-        {
-          "name": "sampler",
-          "type": "SAMPLER",
-          "link": 46
-        },
-        {
-          "name": "sigmas",
-          "type": "SIGMAS",
-          "link": 47
-        },
-        {
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 48
-        }
-      ],
-      "outputs": [
-        {
-          "name": "output",
-          "type": "LATENT",
-          "links": [
-            49
-          ],
-          "slot_index": 0
-        },
-        {
-          "name": "denoised_output",
-          "type": "LATENT",
-          "links": [],
-          "slot_index": 1
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "SamplerCustomAdvanced"
-      },
-      "widgets_values": []
-    },
-    {
-      "id": 65,
-      "type": "VAEDecode",
-      "pos": [
-        5150,
-        750
-      ],
-      "size": [
-        380,
-        110
-      ],
-      "flags": {},
-      "order": 32,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 49
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 50
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            52
+            51,
+            54
           ],
           "slot_index": 0
         }
@@ -1539,7 +1235,7 @@
         900
       ],
       "flags": {},
-      "order": 33,
+      "order": 27,
       "mode": 0,
       "inputs": [
         {
@@ -1563,24 +1259,488 @@
       "title": "Fusión en blanco y negro"
     },
     {
-      "id": 66,
-      "type": "SaveImage",
+      "id": 60,
+      "type": "UNETLoader",
       "pos": [
-        5600,
+        4700,
         0
       ],
       "size": [
-        380,
-        900
+        395,
+        120
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            53
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "anima/anima-base-v1.0.safetensors",
+        "default"
+      ],
+      "title": "Anima Base 1.0"
+    },
+    {
+      "id": 61,
+      "type": "CLIPLoader",
+      "pos": [
+        4700,
+        225
+      ],
+      "size": [
+        395,
+        135
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            59,
+            60
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 62,
+      "type": "VAELoader",
+      "pos": [
+        4700,
+        455
+      ],
+      "size": [
+        395,
+        100
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            56,
+            66
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "title": "VAE · Anima"
+    },
+    {
+      "id": 63,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        5160,
+        0
+      ],
+      "size": [
+        395,
+        140
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            57
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "colorMangaAnima.safetensors",
+        1
+      ],
+      "title": "Color Manga Anima · v1"
+    },
+    {
+      "id": 64,
+      "type": "ImageResize+",
+      "pos": [
+        4700,
+        665
+      ],
+      "size": [
+        395,
+        275
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 54
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            55
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResize+"
+      },
+      "widgets_values": [
+        1536,
+        1536,
+        "lanczos",
+        "keep proportion",
+        "always",
+        16
+      ],
+      "title": "Ajustar a 1536 · Mantener proporción"
+    },
+    {
+      "id": 65,
+      "type": "VAEEncode",
+      "pos": [
+        5160,
+        720
+      ],
+      "size": [
+        395,
+        110
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 55
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 56
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            58,
+            64
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": [],
+      "title": "Codificar viñeta reconstruida"
+    },
+    {
+      "id": 71,
+      "type": "ApplyCosmosReferenceLatent",
+      "pos": [
+        5620,
+        0
+      ],
+      "size": [
+        395,
+        115
       ],
       "flags": {},
       "order": 34,
       "mode": 0,
       "inputs": [
         {
+          "name": "model",
+          "type": "MODEL",
+          "link": 57
+        },
+        {
+          "name": "ref_latents.ref_latent_1",
+          "type": "LATENT",
+          "link": 58,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            61
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ApplyCosmosReferenceLatent"
+      },
+      "widgets_values": [],
+      "title": "Cosmos · Referencia de la viñeta"
+    },
+    {
+      "id": 72,
+      "type": "CLIPTextEncode",
+      "pos": [
+        5160,
+        230
+      ],
+      "size": [
+        395,
+        155
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            62
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Color opcional · Positivo"
+    },
+    {
+      "id": 73,
+      "type": "CLIPTextEncode",
+      "pos": [
+        5160,
+        460
+      ],
+      "size": [
+        395,
+        155
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            63
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Color opcional · Negativo"
+    },
+    {
+      "id": 74,
+      "type": "KSampler",
+      "pos": [
+        5620,
+        240
+      ],
+      "size": [
+        395,
+        350
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 61
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 62
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 63
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            65
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        261273,
+        "fixed",
+        20,
+        5,
+        "dpmpp_2m_sde_gpu",
+        "simple",
+        1
+      ],
+      "title": "05 · Color · Anima Edit"
+    },
+    {
+      "id": 75,
+      "type": "VAEDecode",
+      "pos": [
+        5620,
+        720
+      ],
+      "size": [
+        395,
+        110
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 65
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            67
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 66,
+      "type": "SaveImage",
+      "pos": [
+        6080,
+        0
+      ],
+      "size": [
+        420,
+        990
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
           "name": "images",
           "type": "IMAGE",
-          "link": 52
+          "link": 67
         }
       ],
       "outputs": [
@@ -1608,14 +1768,14 @@
       ],
       "size": [
         820,
-        185
+        220
       ],
       "flags": {},
-      "order": 35,
+      "order": 40,
       "mode": 0,
       "properties": {},
       "widgets_values": [
-        "Elige una página en 01 y ejecuta. Pruebas disponibles: manga_correo.png y manga_reloj.png.\nLas viñetas se procesan por filas, de derecha a izquierda. Revisa la página limpia y los recortes antes de evaluar el color. Si falta una viñeta, baja confidence en YOLO. Si falta un accesorio, descríbelo en la consulta de WeVisOne. padding añade espacio para reconstruir.\nLas imágenes finales se guardan en output/Manga."
+        "Elige una página en 01 y ejecuta. Pruebas disponibles: manga_correo.png y manga_reloj.png.\nLas viñetas se procesan por filas, de derecha a izquierda. Revisa la página limpia y los recortes antes de evaluar el color. Si falta una viñeta, baja confidence en YOLO. Si falta un accesorio, descríbelo en la consulta de WeVisOne. padding añade espacio para reconstruir.\nLas imágenes finales se guardan en output/Manga.\nColor con Anima Edit. Deja ambos prompts vacíos para color automático o escribe indicaciones breves."
       ]
     }
   ],
@@ -1917,110 +2077,6 @@
       "VAE"
     ],
     [
-      38,
-      41,
-      0,
-      60,
-      0,
-      "CLIP"
-    ],
-    [
-      39,
-      60,
-      0,
-      61,
-      0,
-      "CONDITIONING"
-    ],
-    [
-      40,
-      42,
-      0,
-      61,
-      2,
-      "VAE"
-    ],
-    [
-      41,
-      55,
-      0,
-      61,
-      3,
-      "IMAGE"
-    ],
-    [
-      42,
-      40,
-      0,
-      62,
-      0,
-      "MODEL"
-    ],
-    [
-      43,
-      61,
-      0,
-      62,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      44,
-      63,
-      0,
-      64,
-      0,
-      "NOISE"
-    ],
-    [
-      45,
-      62,
-      0,
-      64,
-      1,
-      "GUIDER"
-    ],
-    [
-      46,
-      44,
-      0,
-      64,
-      2,
-      "SAMPLER"
-    ],
-    [
-      47,
-      47,
-      0,
-      64,
-      3,
-      "SIGMAS"
-    ],
-    [
-      48,
-      61,
-      2,
-      64,
-      4,
-      "LATENT"
-    ],
-    [
-      49,
-      64,
-      0,
-      65,
-      0,
-      "LATENT"
-    ],
-    [
-      50,
-      42,
-      0,
-      65,
-      1,
-      "VAE"
-    ],
-    [
       51,
       55,
       0,
@@ -2029,8 +2085,120 @@
       "IMAGE"
     ],
     [
-      52,
+      53,
+      60,
+      0,
+      63,
+      0,
+      "MODEL"
+    ],
+    [
+      54,
+      55,
+      0,
+      64,
+      0,
+      "IMAGE"
+    ],
+    [
+      55,
+      64,
+      0,
       65,
+      0,
+      "IMAGE"
+    ],
+    [
+      56,
+      62,
+      0,
+      65,
+      1,
+      "VAE"
+    ],
+    [
+      57,
+      63,
+      0,
+      71,
+      0,
+      "MODEL"
+    ],
+    [
+      58,
+      65,
+      0,
+      71,
+      1,
+      "LATENT"
+    ],
+    [
+      59,
+      61,
+      0,
+      72,
+      0,
+      "CLIP"
+    ],
+    [
+      60,
+      61,
+      0,
+      73,
+      0,
+      "CLIP"
+    ],
+    [
+      61,
+      71,
+      0,
+      74,
+      0,
+      "MODEL"
+    ],
+    [
+      62,
+      72,
+      0,
+      74,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      63,
+      73,
+      0,
+      74,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      64,
+      65,
+      0,
+      74,
+      3,
+      "LATENT"
+    ],
+    [
+      65,
+      74,
+      0,
+      75,
+      0,
+      "LATENT"
+    ],
+    [
+      66,
+      62,
+      0,
+      75,
+      1,
+      "VAE"
+    ],
+    [
+      67,
+      75,
       0,
       66,
       0,
@@ -2092,11 +2260,11 @@
     },
     {
       "id": 5,
-      "title": "05   Color · Ideogram 4.6",
+      "title": "05   Color · Anima Edit",
       "bounding": [
         4670,
         -90,
-        1340,
+        1880,
         1340
       ],
       "color": "#774d85",
